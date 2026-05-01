@@ -1,0 +1,40 @@
+{
+  "name": "reuse-mcp",
+  "version": "0.2.0",
+  "description": "MCP server that exposes the public API surface of a TypeScript codebase to LLM coding agents",
+  "type": "module",
+  "bin": {
+    "reuse-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && node --eval \"const fs=require('fs');const f='dist/server.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!'))fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c)\"",
+    "test": "vitest --run"
+  },
+  "keywords": [
+    "mcp",
+    "typescript",
+    "api-surface",
+    "llm",
+    "reuse"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "fast-glob": "^3.3.3",
+    "ts-morph": "^28.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "fast-check": "^4.7.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  }
+}
